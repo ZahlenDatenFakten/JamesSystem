@@ -2,15 +2,43 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex flex-col items-center justify-center space-y-12 py-16">
+    <div className="flex flex-col items-center justify-center space-y-12 py-12">
       <div className="text-center space-y-6 max-w-3xl">
+        <div className="flex justify-center space-x-1 mb-4">
+          <div className="w-16 h-2 bg-white border border-slate-200 shadow-sm"></div>
+          <div className="w-16 h-2 bg-blue-600 shadow-sm"></div>
+          <div className="w-16 h-2 bg-red-600 shadow-sm"></div>
+        </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-[#111b31] tracking-tight">
-          Единая система государственных органов РФ
+          Государственный портал Российской Федерации
         </h1>
         <p className="text-lg md:text-xl text-slate-600">
-          Добро пожаловать на официальный портал взаимодействия ведомств Российской Федерации.
-          Выберите необходимый раздел для начала работы.
+          Единая система взаимодействия граждан и государственных ведомств. 
+          Выберите необходимый раздел для начала работы или подайте обращение.
         </p>
+      </div>
+
+      {/* Гражданский портал - Главный акцент */}
+      <div className="w-full max-w-5xl">
+        <Link href="/portal" className="group block w-full">
+          <div className="bg-gradient-to-r from-red-800 to-red-600 text-white p-8 md:p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all duration-300 transform group-hover:-translate-y-1 relative overflow-hidden flex flex-col md:flex-row items-center justify-between">
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20"></div>
+            <div className="relative z-10 text-center md:text-left mb-6 md:mb-0">
+              <h2 className="text-3xl font-bold mb-3 flex items-center justify-center md:justify-start gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                Гражданский портал
+              </h2>
+              <p className="text-red-100 text-lg max-w-xl">
+                Подача электронных обращений, жалоб и заявлений в органы прокуратуры РФ согласно Федеральному закону № 59-ФЗ.
+              </p>
+            </div>
+            <div className="relative z-10 bg-white text-red-700 font-bold px-8 py-4 rounded-xl shadow-lg group-hover:bg-red-50 transition-colors whitespace-nowrap">
+              Подать обращение
+            </div>
+          </div>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full max-w-5xl">
@@ -23,7 +51,7 @@ export default function Home() {
             </div>
             <h2 className="text-2xl font-bold text-[#111b31] mb-3">Правительство</h2>
             <p className="text-center text-slate-500">
-              Законодательные инициативы, постановления и официальная документация аппарата Правительства РФ.
+              Постановления, распоряжения и официальная документация кабинета министров.
             </p>
           </div>
         </Link>
@@ -37,7 +65,7 @@ export default function Home() {
             </div>
             <h2 className="text-2xl font-bold text-[#1e3685] mb-3">Прокуратура</h2>
             <p className="text-center text-slate-500">
-              Надзор за соблюдением Конституции РФ и исполнением законов, работа с кейс-файлами.
+              Надзор за соблюдением законов, работа с обращениями граждан и кейс-файлами.
             </p>
           </div>
         </Link>
@@ -51,7 +79,7 @@ export default function Home() {
             </div>
             <h2 className="text-2xl font-bold text-[#324c7d] mb-3">ФСО</h2>
             <p className="text-center text-slate-500">
-              Обеспечение безопасности объектов государственной охраны и защита охраняемых объектов.
+              Обеспечение безопасности объектов государственной охраны и высших должностных лиц.
             </p>
           </div>
         </Link>
