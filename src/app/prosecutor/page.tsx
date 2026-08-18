@@ -78,13 +78,14 @@ export default function ProsecutorPage() {
                 <p className="text-slate-500 dark:text-slate-400">Система электронного документооборота следственных материалов</p>
               </div>
               <button 
+                type="button"
                 onClick={() => setIsCreateCaseModalOpen(true)}
                 className="bg-[#1e3685] dark:bg-blue-600 hover:bg-[#111b31] dark:hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-semibold shadow-lg shadow-blue-900/20 dark:shadow-none transition-all flex items-center gap-2 transform hover:-translate-y-0.5"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                   <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
                 </svg>
-                Завести дело
+                Завести новое дело
               </button>
             </div>
 
