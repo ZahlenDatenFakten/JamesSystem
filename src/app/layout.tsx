@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import Link from "next/link";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "Система Государственных Органов РФ",
+  description: "Официальный портал Правительства, Прокуратуры и ФСО",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ru" className={`${geistSans.variable} ${geistMono.variable} antialiased h-full`}>
+      <body className="flex flex-col min-h-full bg-slate-50 text-slate-900">
+        <header className="w-full bg-[#111b31] text-white shadow-md">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex justify-between items-center h-16">
+              <div className="flex-shrink-0 flex items-center">
+                <Link href="/" className="font-bold text-xl tracking-tight">
+                  ГОСПОРТАЛ РФ
+                </Link>
+              </div>
+              <nav className="flex space-x-4">
+                <Link
+                  href="/government"
+                  className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[#1e3685] transition-colors"
+                >
+                  Правительство
+                </Link>
+                <Link
+                  href="/prosecutor"
+                  className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[#1e3685] transition-colors"
+                >
+                  Прокуратура
+                </Link>
+                <Link
+                  href="/fso"
+                  className="px-3 py-2 rounded-md text-sm font-medium hover:bg-[#324c7d] transition-colors"
+                >
+                  ФСО
+                </Link>
+              </nav>
+            </div>
+          </div>
+        </header>
+        <main className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          {children}
+        </main>
+        <footer className="w-full bg-[#111b31] text-slate-400 py-6 mt-auto">
+          <div className="max-w-7xl mx-auto px-4 text-center text-sm">
+            &copy; {new Date().getFullYear()} Государственная Система РФ. Все права защищены.
+          </div>
+        </footer>
+      </body>
+    </html>
+  );
+}
